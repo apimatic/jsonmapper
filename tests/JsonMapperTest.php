@@ -27,6 +27,7 @@ require_once 'JsonMapperTest/FactoryMethodWithError.php';
 require_once 'JsonMapperTest/MapsWithSetters.php';
 require_once 'JsonMapperTest/ClassWithCtor.php';
 require_once 'JsonMapperTest/ComplexClassWithCtor.php';
+require_once 'JsonMapperTest/ClassWithCtorAndMappedFields.php';
 require_once 'JsonMapperTest/JsonMapperCommentsDiscardedException.php';
 require_once 'JsonMapperTest/JsonMapperForCheckingAllowedPaths.php';
 
@@ -1364,6 +1365,20 @@ class JsonMapperTest extends \PHPUnit\Framework\TestCase
         );
     }
         
+    public function testMapTypeWithCtorArgsSharingKeysWithMappedFields()
+    {
+        $jm = new JsonMapper();
+        $fm = $jm->mapClass(
+            json_decode('{"request":"req","reason":"bad","response":"res"}'),
+            'ClassWithCtorAndMappedFields'
+        );
+        $this->assertEquals('bad', $fm->getReason());
+        $this->assertEquals('req', $fm->getRequest());
+        $this->assertEquals('res', $fm->getResponse());
+        $this->assertNull($fm->getRequestProperty());
+        $this->assertNull($fm->responseProperty);
+    }
+
     public function testMapTypeWithCtorComplex()
     {
         $jm = new JsonMapper();

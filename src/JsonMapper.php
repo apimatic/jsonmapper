@@ -1885,6 +1885,9 @@ class JsonMapper
                 if (isset($ctorRequiredParams[$accessor->getName()])) {
                     $rp = $ctorRequiredParams[$accessor->getName()];
                     $jtype = $type;
+                } else if (isset($ctorRequiredParams[$key])) {
+                    $rp = $ctorRequiredParams[$key];
+                    $jtype = null;
                 } else {
                     continue;
                 }
@@ -1896,6 +1899,9 @@ class JsonMapper
                 if (isset($ctorRequiredParams[$methodName])) {
                     $rp = $ctorRequiredParams[$methodName];
                     $jtype = $type;
+                } else if (isset($ctorRequiredParams[$key])) {
+                    $rp = $ctorRequiredParams[$key];
+                    $jtype = null;
                 } else {
                     continue;
                 }
